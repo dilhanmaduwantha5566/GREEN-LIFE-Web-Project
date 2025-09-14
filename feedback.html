@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" type="text/css" href="feedback.css">
+    <title>Feedback</title>
+
+</head>
+<body>
+    <section class="step">
+        <nav>
+           <div class="navbar">
+               <img  alt="logo" src="logo.png" class="logo">
+                <ul>
+                   <li><a href="home.html">Home</a></li>
+                   <li><a href="about.html">About Us</a></li>
+                   <li><a href="issue.html">Environmental Issues</a></li>
+                   <li><a href="solution.html">Solution</a></li>
+                   <li><a href="contact.html">Contact Us</a></li> 
+                   <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+        </nav>
+
+
+<div class="app" id="app" v-cloak>
+
+  <div class="feedback-box">
+      <form @submit.prevent="submit">
+          <h1>Leave us a Feedback</h1><br>
+
+          <label for="name">Name</label>
+          <input type="text" id="name" name="user-name" v-model="userName" required><br><br>
+
+          <label for="user-space">Your Feedback <span id="number">{{userLength}}</span></label><br><br>
+          <textarea name="user-text" id="user-space" cols="30" rows="10" maxlength="1000" v-model="feedback"
+              @input="inputUser"></textarea><br>
+          <button type="submit" class="btn">Submit</button>
+      </form>
+  </div>
+
+  <div class="feedbackSection">
+      <h1>All Feedbacks(<span id="number2">{{feedbacks.length}}</span>)</h1>
+      <ul id="ulList">
+          <li v-for="item in feedbacks" :key="item.id">
+              <div class="feedbacks">
+                  <h4><i>{{ item.name }}'s Feedback</i></h4>
+                  <h2>{{ item.message }}</h2>
+                  <div class="line"></div>
+              </div>
+          </li>
+      </ul>
+  </div>
+</div>
+
+<script>
+  let app = Vue.createApp({
+      data() {
+          return {
+              userName: '',
+              feedback: '',
+              userLength: 1000,
+              feedbacks: JSON.parse(localStorage.getItem('feedbacks') || '[]')
+          }
+      },
+      methods: {
+          submit() {
+              let newfeedback = {
+                  name: this.userName,
+                  message: this.feedback,
+                  id: Date.now()
+              };
+              this.feedbacks.push(newfeedback);
+              localStorage.setItem('feedbacks', JSON.stringify(this.feedbacks));
+              this.userName = '';
+              this.feedback = '';
+          },
+          inputUser() {
+              let x = this.feedback;
+              this.userLength = 1000 - x.length;
+          }
+      }
+  });
+
+  app.mount('#app');
+</script>
+</body>
+</html>

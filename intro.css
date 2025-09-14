@@ -1,0 +1,127 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    background-image:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)), url(home.jpeg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.step{
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+nav {
+    display: flex;
+    padding: 2% 6%;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar{
+    flex: 1;
+    text-align: right;
+}
+.navbar ul li{
+       list-style: none;
+       display: inline-block;
+       padding: 8px 12px;
+       position: relative;
+}
+.navbar ul li a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+}
+.navbar ul li::after{
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: green;
+    display: block;
+    margin: auto;
+    transition: 0.5s;
+}
+.navbar ul li:hover::after{
+    width:100%;
+} 
+.logo{
+    width:120px;
+    cursor: pointer;
+    float: left;
+}
+h1{
+    width: 100%;
+    color: transparent;
+    -webkit-text-stroke: 1px #fff;
+    background: url(back.png);
+    -webkit-background-clip:text;
+    position: absolute;
+    animation: back 20s linear infinite;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    font-size: 50px;
+}
+@keyframes back{
+    100%{
+        background-position: 2000px 0;
+    }
+}
+p{
+    background: transparent;
+    margin: auto;
+    width: 50%;
+    height: 50%;
+    display: block;
+    box-sizing: border-box;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.5s;
+    color:#fff;
+    padding: 20px 15px;
+
+}
+p:hover{
+    box-shadow: 0 0 20px 0px rgba(89, 240, 75, 0.377);
+}
+footer{
+    margin-top: 80px;
+    background-color: black;
+    width: auto;
+    padding: 10px 10px 10px;
+}
+
+
+.footernav{
+    margin: 10px 0;
+}
+.footernav ul{
+    display: flex;
+    justify-content: center;
+}
+.footernav ul li a{
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-size: 1.3em;
+    opacity: 0.7;
+    transition: 0.5s;
+}
+.footernav ul li a:hover{
+    opacity: 1;
+}
+.footerfinal{
+    background-color: #000;
+    padding: 10px;
+    text-align: center;
+}
+.footerfinal p{
+    color: white;
+}
